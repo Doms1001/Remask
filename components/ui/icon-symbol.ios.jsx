@@ -1,4 +1,4 @@
-import { SymbolView, SymbolViewProps, SymbolWeight } from 'expo-symbols';
+﻿import { SymbolView, SymbolViewProps, SymbolWeight } from 'expo-symbols';
 import { StyleProp, ViewStyle } from 'react-native';
 
 export function IconSymbol({
@@ -7,12 +7,11 @@ export function IconSymbol({
   color,
   style,
   weight = 'regular',
-}: {
-  name: SymbolViewProps['name'];
-  size?: number;
-  color: string;
-  style?: StyleProp<ViewStyle>;
-  weight?: SymbolWeight;
+}: SymbolViewProps['name'];
+  size?;
+  color;
+  style?;
+  weight?;
 }) {
   return (
     <SymbolView
@@ -22,11 +21,13 @@ export function IconSymbol({
       name={name}
       style={[
         {
-          width: size,
-          height: size,
+          width
+          height
         },
         style,
       ]}
     />
   );
 }
+
+

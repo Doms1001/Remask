@@ -1,19 +1,17 @@
-import React from "react";
+﻿import React from "react";
 import { View, ImageBackground, StyleSheet, useWindowDimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
-type Crop = "small" | "medium" | "large";
-
-export default function ZoomImage({ source, crop = "medium" }: { source?: any; crop?: Crop }) {
+export default function ZoomImage({ source, crop = "medium" }; crop?) {
   const { width, height } = useWindowDimensions();
 
   const containerWidth = Math.min(width * 0.92, 420);
   const containerHeight = Math.min(height * 0.62, 620);
 
-  const presets: Record<Crop, { scale: number; top: number }> = {
-    small: { scale: 1.15, top: -6 },
-    medium: { scale: 1.37, top: 215 },
-    large: { scale: 1.55, top: -34 },
+  const presets, { scale; top= {
+    small, top: -6 },
+    medium, top
+    large, top: -34 },
   };
 
   const { scale, top } = presets[crop];
@@ -21,16 +19,13 @@ export default function ZoomImage({ source, crop = "medium" }: { source?: any; c
   const imgSource = source ?? require("../assets/images/onboarding-bg.png");
 
   return (
-    <View style={[styles.wrapper, { width: containerWidth, height: containerHeight }]}>
-      <ImageBackground
-        source={imgSource}
+    <View style={[styles.wrapper, { width, height={imgSource}
         style={styles.imageBg}
         imageStyle={{
-          transform: [{ scale }],
-          top,
+          transform
           resizeMode: "cover",
-          width: containerWidth,
-          height: containerHeight,
+          width
+          height
         }}
       >
         <LinearGradient
@@ -45,22 +40,22 @@ export default function ZoomImage({ source, crop = "medium" }: { source?: any; c
 }
 
 const styles = StyleSheet.create({
-  wrapper: {
-    borderRadius: 12,
+  wrapper
     overflow: "hidden",
     backgroundColor: "#fff",
   },
-  imageBg: {
-    flex: 1,
+  imageBg
     width: "100%",
     height: "100%",
     justifyContent: "flex-end",
   },
-  fade: {
+  fade
     position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: 160, // slightly shorter so the red stroke sits visible
+    left
+    right
+    bottom
+    height, // slightly shorter so the red stroke sits visible
   },
 });
+
+
