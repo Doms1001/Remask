@@ -1,0 +1,18 @@
+# Do NOT upload private env files
+.env
+frontend/**/.env
+backend/**/.env
+
+# Node modules and caches
+node_modules/
+.expo/
+.expo-shared/
+
+# Logs
+*.log
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

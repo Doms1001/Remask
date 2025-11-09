@@ -1,5 +1,7 @@
+// app/fillupPage.tsx
 import React, { useEffect, useRef, useState } from "react";
 import { supabase } from "./supabase";
+import { useRouter } from "expo-router";
 
 import {
   SafeAreaView,
@@ -26,6 +28,8 @@ export default function FillupPage() {
   const [email, setEmail] = useState("");
   const [gender, setGender] = useState("");
   const [saving, setSaving] = useState(false);
+
+  const router = useRouter();
 
   // animation: fade + slide in from right
   const animOpacity = useRef(new Animated.Value(0)).current;
@@ -91,10 +95,27 @@ export default function FillupPage() {
 
       // success
       Alert.alert("Success", "Your information has been saved.");
-      // clear fields
+
+      // Prepare values to pass to department screen
+      const savedId = data?.id ?? "";
+      const savedName = payload.name;
+      const savedEmail = payload.email;
+
+      // Use expo-router object form (robust)
+      router.push({
+        pathname: "/department",
+        params: {
+          name: savedName,
+          email: savedEmail,
+          id: String(savedId),
+        },
+      });
+
+      // clear fields (optional)
       setName("");
       setEmail("");
       setGender("");
+
       console.log("Inserted submission id:", data?.id);
     } catch (err) {
       console.error("Unexpected error:", err);
